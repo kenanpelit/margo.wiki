@@ -9,7 +9,8 @@ desktop stack (shell, locker, login manager, screenshot, power manager).
 
 - **[[Configuration]]** — the complete config guide: layouts, the full
   dispatch-action catalogue (`setlayout`, `switch_layout`,
-  `switch_proportion_preset`, …), keybindings, and window/tag/layer rules.
+  `switch_proportion_preset`, `summon`, `focusapp`, …), keybindings, touchpad
+  gestures, and window/tag/layer rules.
 - **Full annotated reference** — every knob with inline commentary:
   <https://kenanpelit.github.io/margo/config-reference/> (rendered from
   [`margo/src/config.example.conf`](https://github.com/kenanpelit/margo/blob/main/margo/src/config.example.conf)).

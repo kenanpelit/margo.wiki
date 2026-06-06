@@ -170,7 +170,8 @@ Comma-separated aliases are interchangeable. Generated from the same source as
 | Action | Arg | Description |
 | --- | --- | --- |
 | `toggle_named_scratchpad` | `<APPID> <TITLE\|none> <SPAWN>` | Show/hide a named scratchpad; spawn if absent. |
-| `summon`, `bring_here` | `<APPID> <TITLE\|none> <SPAWN>` | Bring an app to the current tag, or launch it. |
+| `summon`, `bring_here` | `<APPID> <TITLE\|none> <SPAWN> [OP]` | Bring a match **to the current tag**, or launch it. Repeated presses cycle through matches. `OP` (4th field) combines appid+title: `and` (default) / `or` / `difference`. |
+| `focusapp`, `raiseapp` | `<APPID> <TITLE\|none> <SPAWN> [OP]` | Run-or-raise: focus the app **where it is** (switch to its tag), cycling; launch if none. Same matching/`OP` as `summon`. |
 | `toggle_scratchpad` | | Toggle anonymous scratchpads on the focused monitor. |
 | `unscratchpad`, `exit_scratchpad` | | Reset the window's scratchpad/floating/fullscreen state. |
 
@@ -187,6 +188,8 @@ Comma-separated aliases are interchangeable. Generated from the same source as
 | Action | Arg | Description |
 | --- | --- | --- |
 | `spawn` | `<COMMAND>` | Run a shell command (`sh -c`). |
+| `sendkey` | `<COMBO>[,<APPID-REGEX>][,<FALLBACK>]` | Inject a synthetic key combo into the focused window; optional app-id gate + fallback action. |
+| `cyclekblayout`, `cycle_kb_layout` | | Cycle to the next configured xkb keyboard layout. |
 | `run_script`, `rhai-eval` | `<PATH>` | Evaluate a Rhai script live. |
 | `screenshot` / `screenshot-window` / `screenshot-region` / `screenshot-region-ui` | | Capture output / window / region (last also copies) → editor → file. |
 | `reload`, `reload_config` | | Reload `config.conf` in place. |
@@ -221,6 +224,51 @@ mousebind = super, btn_right, moveresize, curresize
 ```
 
 `mctl check-config` flags shadowed/duplicate binds offline.
+
+## Gestures
+
+Touchpad / touchscreen swipes map to dispatch actions with `gesturebind`, the
+same way keys map with `bind`:
+
+```
+gesturebind = MODIFIERS, MOTION, FINGERS, ACTION[, ARG[, ARG…]]
+```
+
+- **Modifiers:** held keyboard modifiers (`super`, …) or `NONE`.
+- **Motion:** four cardinals `up` / `down` / `left` / `right` and four diagonals
+  `up_left` / `up_right` / `down_left` / `down_right`. A swipe counts as diagonal
+  only when clearly at an angle (both axes > 40 % of the travel); otherwise it
+  snaps to the nearest cardinal, so diagonal binds never steal a straight swipe.
+- **Fingers:** `3` or `4`.
+- **Action:** any dispatch action above; trailing fields are its args. Swipes
+  shorter than `swipe_min_threshold` px are ignored.
+
+Niri/Mango-style set — 3 fingers *within* a monitor, 4 fingers *between* tags
+and monitors:
+
+```ini
+# 3 fingers — horizontal: focus windows; vertical: browser-tab cycle (app-gated
+# sendkey) falling back to window focus
+gesturebind = NONE, left,  3, focusdir, left
+gesturebind = NONE, right, 3, focusdir, right
+gesturebind = NONE, up,    3, sendkey, ctrl+shift+Tab, ^(firefox|chrome.*|brave.*)$, focusdir:up
+gesturebind = NONE, down,  3, sendkey, ctrl+Tab,       ^(firefox|chrome.*|brave.*)$, focusdir:down
+
+# 4 fingers — horizontal: tag nav; vertical: overview; up-diagonal: roam monitors
+gesturebind = NONE, left,      4, viewtoleft
+gesturebind = NONE, right,     4, viewtoright
+gesturebind = NONE, up,        4, toggle_overview
+gesturebind = NONE, down,      4, toggle_overview
+gesturebind = NONE, up_left,   4, focusmon, left
+gesturebind = NONE, up_right,  4, focusmon, right
+```
+
+Mouse buttons bind with `mousebind`, the scroll wheel with `axisbind`:
+
+```ini
+mousebind = super, btn_left, moveresize, curmove
+axisbind  = super, UP,       focusdir,   left   # Super + wheel → roam columns
+```
 
 ## Window rules
 
