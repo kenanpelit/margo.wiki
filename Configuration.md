@@ -314,6 +314,6 @@ layerrule = animation_type_open:slide_left, animation_type_close:slide_left, nam
 
 - **Full annotated reference:** <https://kenanpelit.github.io/margo/config-reference/>
 - **Configuration walkthrough (site):** <https://kenanpelit.github.io/margo/configuration/>
-- **Companion tools (`mctl`/`mlayout`/`mscreenshot`/`mlogind`/`mpower`):**
+- **Companion tools (`mctl`/`mlayout`/`mscreenshot`/`mvpn`/`mplay`/`mkeys`/`mlogind`/`mpower`):**
   <https://kenanpelit.github.io/margo/companion-tools/>
 - **Scripting (`init.rhai`):** <https://kenanpelit.github.io/margo/scripting/>
