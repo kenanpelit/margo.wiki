@@ -8,6 +8,10 @@ Mullvad VPN control, on-screen keyboard).
 
 ## Start here
 
+- **[[Features]]** — a one-page tour of the whole stack: compositor, shell,
+  and every companion tool, with links to the detailed guides.
+- **[[Bar Widgets]]** — every bar pill explained (what each does, its config
+  token, how to place it, and how to define a custom one).
 - **[[Configuration]]** — the complete config guide: layouts, the full
   dispatch-action catalogue (`setlayout`, `switch_layout`,
   `switch_proportion_preset`, `summon`, `focusapp`, …), keybindings, touchpad
