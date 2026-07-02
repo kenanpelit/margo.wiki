@@ -20,7 +20,8 @@ Mullvad VPN control, on-screen keyboard).
   <https://kenanpelit.github.io/margo/config-reference/> (rendered from
   [`margo/src/config.example.conf`](https://github.com/kenanpelit/margo/blob/main/margo/src/config.example.conf)).
 - **Companion tools** — `mctl`, `mlayout`, `mscreenshot`, `mvpn` (Mullvad VPN),
-  `mplay`, `mkeys` (on-screen keyboard), `mlogind`, `mpower`:
+  `mplay`, `mkeys` (on-screen keyboard), `mpicker`, `mlock`, `mlogind`,
+  `mpower`, `mdots`:
   <https://kenanpelit.github.io/margo/companion-tools/>.
 - **Install** — <https://kenanpelit.github.io/margo/install/>.
 
