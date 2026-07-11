@@ -3,8 +3,8 @@
 **margo** is a Rust + [Smithay](https://github.com/Smithay/smithay) Wayland
 tiling compositor in the dwl/mango tradition — tags instead of workspaces, a
 15-layout catalogue, spring/bezier animations, and a complete first-party
-desktop stack (shell, locker, login manager, screenshot, power manager,
-Mullvad VPN control, on-screen keyboard).
+desktop stack (shell, locker, login manager with a GTK4 greeter, screenshot,
+power manager, Mullvad VPN control, calendar, on-screen keyboard).
 
 ## Start here
 
@@ -20,8 +20,8 @@ Mullvad VPN control, on-screen keyboard).
   <https://kenanpelit.github.io/margo/config-reference/> (rendered from
   [`margo/src/config.example.conf`](https://github.com/kenanpelit/margo/blob/main/margo/src/config.example.conf)).
 - **Companion tools** — `mctl`, `mlayout`, `mscreenshot`, `mvpn` (Mullvad VPN),
-  `mplay`, `mkeys` (on-screen keyboard), `mpicker`, `mlock`, `mlogind`,
-  `mpower`, `mdots`:
+  `mcal` (calendar), `mplay`, `mkeys` (on-screen keyboard), `mpicker`, `mlock`,
+  `mlogind` + `mgreet` (login manager + GTK4 greeter), `mpower`, `mdots`:
   <https://kenanpelit.github.io/margo/companion-tools/>.
 - **Install** — <https://kenanpelit.github.io/margo/install/>.
 
