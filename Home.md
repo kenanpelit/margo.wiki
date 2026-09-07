@@ -20,8 +20,9 @@ power manager, Mullvad VPN control, calendar, on-screen keyboard).
   <https://kenanpelit.github.io/margo/config-reference/> (rendered from
   [`margo/src/config.example.conf`](https://github.com/kenanpelit/margo/blob/main/margo/src/config.example.conf)).
 - **Companion tools** — `mctl`, `mlayout`, `mscreenshot`, `mvpn` (Mullvad VPN),
-  `mcal` (calendar), `mplay`, `mkeys` (on-screen keyboard), `mpicker`, `mlock`,
-  `mlogind` + `mgreet` (login manager + GTK4 greeter), `mpower`, `mdots`:
+  `mcal` (calendar), `mtune` (music player), `mkeys` (on-screen keyboard),
+  `mpicker`, `mlock`, `mlogind` + `mgreet` (login manager + GTK4 greeter),
+  `mpower`, `mdots`:
   <https://kenanpelit.github.io/margo/companion-tools/>.
 - **Install** — <https://kenanpelit.github.io/margo/install/>.
 
