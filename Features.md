@@ -9,9 +9,13 @@ is the map; each section links to the detailed guide.
 The [Smithay](https://github.com/Smithay/smithay)-based tiling compositor, in
 the dwl/mango tradition — **tags instead of workspaces**, driven by `mctl`.
 
-- **15 tiling layouts** — tile, scroller (PaperWM-style, the default), grid,
-  monocle, deck, dwindle, and more; each tag remembers its own. Set with
-  `setlayout <name>`, cycle with `switch_layout`. See **[[Configuration]]**.
+- **12 layouts** — tile, scroller (PaperWM-style, the default), grid, monocle,
+  deck, dwindle, and more, plus **floating** (classic stacking desktop) and
+  **mosaic** ([GNOME's content-aware self-arranging
+  concept](https://blogs.gnome.org/tbernard/2023/07/26/rethinking-window-management/):
+  windows keep their own size, drag one onto another to swap, overflow moves
+  to an empty tag); each tag remembers its own. Set with `setlayout <name>`,
+  cycle with `switch_layout`. See **[[Configuration]]**.
 - **Dispatch actions** — the full keybind/IPC verb catalogue (focus, move,
   resize, scratchpad, overview, summon/focusapp, …). Always-current list:
   `mctl actions --verbose`.

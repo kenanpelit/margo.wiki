@@ -29,7 +29,9 @@ source  = ~/.config/margo/conf.d/*.conf # glob, lex order
 
 ## Layouts
 
-margo ships **15 tiling layouts**; each tag remembers its own. Set one with
+margo ships **12 layouts** — 10 partition-style tiling algorithms plus
+**floating** and **mosaic** for non-partition desktops — and a separate
+zoom-out **overview** mode. Each tag remembers its own. Set one with
 `setlayout <name>`, or cycle with `switch_layout`.
 
 | `setlayout` name | Layout | Description |
@@ -41,23 +43,27 @@ margo ships **15 tiling layouts**; each tag remembers its own. Set one with
 | `deck` | Deck | master + stacked tabs |
 | `center_tile` | Center tile | master centred, stacks left + right |
 | `right_tile` | Right tile | master pane on the right |
-| `vertical_tile` | Vertical tile | tile with the master on top |
-| `vertical_scroller` | Vertical scroller | column scroller stacked vertically |
-| `vertical_grid` | Vertical grid | grid laid out column-major |
-| `vertical_deck` | Vertical deck | deck stacked vertically |
 | `tgmix` | TG-mix | tile / grid hybrid |
 | `canvas` | Canvas | free-form pan/zoom canvas (PaperWM-meets-Excalidraw) |
 | `dwindle` | Dwindle | recursive split (Hyprland default) |
+| `floating` | Floating | classic stacking desktop — windows auto-float with a cascade |
+| `mosaic` | Mosaic | [GNOME's content-aware self-arranging concept](https://blogs.gnome.org/tbernard/2023/07/26/rethinking-window-management/) — windows keep their own size, drag one onto another to swap, overflow moves to an empty tag (or stacks in the corner, see below) |
 | `overview` | Overview | zoom-out of all tags — usually via `toggle_overview` |
 
 ```ini
 default_layout = scroller          # any tag without a tagrule uses this
-circle_layout  = scroller, tile, center_tile, grid, deck, monocle, vertical_grid
+circle_layout  = scroller, tile, center_tile, grid, deck, monocle, mosaic
 
 bind = super, t, setlayout, tile   # set the current tag's layout
 bind = super, e, switch_layout     # cycle circle_layout
 tagrule = id:9, layout_name:monocle
 ```
+
+Mosaic-specific knobs: `drag_tile_to_tile` (drag one window onto another to
+swap places), `mosaic_auto_overflow_tag` (a window that no longer fits even
+at its own minimum size moves itself to the first empty tag), and
+`mosaic_overflow_stack` (instead of moving tags, shrink it to a small
+always-visible "peek" in the corner).
 
 Per-tag precedence: **`taglayout` > `tagrule layout_name` > `default_layout`**.
 A manual `setlayout` is never clobbered by a reload.
