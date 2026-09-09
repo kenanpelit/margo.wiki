@@ -9,7 +9,7 @@ is the map; each section links to the detailed guide.
 The [Smithay](https://github.com/Smithay/smithay)-based tiling compositor, in
 the dwl/mango tradition — **tags instead of workspaces**, driven by `mctl`.
 
-- **12 layouts** — tile, scroller (PaperWM-style, the default), grid, monocle,
+- **11 layouts** — tile, scroller (PaperWM-style, the default), grid, monocle,
   deck, dwindle, and more, plus **floating** (classic stacking desktop) and
   **mosaic** ([GNOME's content-aware self-arranging
   concept](https://blogs.gnome.org/tbernard/2023/07/26/rethinking-window-management/):

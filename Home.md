@@ -1,8 +1,8 @@
 # margo wiki
 
 **margo** is a Rust + [Smithay](https://github.com/Smithay/smithay) Wayland
-tiling compositor in the dwl/mango tradition — tags instead of workspaces, a
-12-layout catalogue, spring/bezier animations, and a complete first-party
+tiling compositor in the dwl/mango tradition — tags instead of workspaces, an
+11-layout catalogue, spring/bezier animations, and a complete first-party
 desktop stack (shell, locker, login manager with a GTK4 greeter, screenshot,
 power manager, Mullvad VPN control, calendar, on-screen keyboard).
 
